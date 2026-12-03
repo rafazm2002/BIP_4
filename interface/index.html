@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <title>Super Sensor Monitoring Center</title>
+  <link rel="stylesheet" href="/interface/styles.css">
+  <script src="/interface/app.js" defer></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" data-view="home">
+        <span class="brand-mark">SSMC</span>
+        <span class="brand-name">Super Sensor Monitoring Center</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#/" data-view="home">Home</a>
+        <a class="nav-link" href="#/dashboard" data-view="dashboard">Dashboard</a>
+        <a class="nav-link" href="/docs" target="_blank" rel="noopener">API docs ↗</a>
+      </div>
+      <div class="connection" id="connection"><span class="dot"></span><span id="connection-text">Connecting</span></div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===================== HOME ===================== -->
+    <section id="view-home" class="view" hidden>
+      <header class="hero">
+        <p class="eyebrow">Erasmus 2026 · Group 4</p>
+        <h1>Super Sensor Monitoring Center</h1>
+        <p class="lead">Passive Bluetooth Low Energy monitoring of KBeacon sensors (KSensor frames),
+          captured with an Ubertooth One, decoded by a FastAPI gateway and shown live in the browser.</p>
+        <div class="actions">
+          <a class="btn primary" href="#/dashboard">Open dashboard →</a>
+          <button class="btn" type="button" data-action="restart">↻ Restart capture</button>
+          <a class="btn" href="/docs" target="_blank" rel="noopener">API documentation ↗</a>
+        </div>
+      </header>
+
+      <h2 class="section-title">System status</h2>
+      <div class="status-grid">
+        <div class="tile"><span class="tile-label">API</span><span class="tile-value" id="st-api">—</span></div>
+        <div class="tile"><span class="tile-label">Capture (ubertooth-btle)</span><span class="tile-value" id="st-capture">—</span></div>
+        <div class="tile"><span class="tile-label">Last data from Ubertooth</span><span class="tile-value" id="st-last">—</span></div>
+        <div class="tile"><span class="tile-label">Active sensors</span><span class="tile-value" id="st-sensors">—</span></div>
+        <div class="tile"><span class="tile-label">Packets read</span><span class="tile-value" id="st-total">—</span></div>
+        <div class="tile"><span class="tile-label">Rejected (bad CRC)</span><span class="tile-value" id="st-crc">—</span></div>
+        <div class="tile"><span class="tile-label">KSensor frames decoded</span><span class="tile-value" id="st-kept">—</span></div>
+        <div class="tile"><span class="tile-label">Uptime · auto-restarts</span><span class="tile-value" id="st-uptime">—</span></div>
+      </div>
+
+      <h2 class="section-title">Signal chain</h2>
+      <ol class="chain">
+        <li><strong>KBeacon BC021</strong><span>KSensor advertising<br>UUID 0xFEAA · frame 0x21</span></li>
+        <li><strong>Ubertooth One</strong><span>passive sniffer<br>BLE channel 37</span></li>
+        <li><strong>sniffer.py</strong><span>CRC check<br>frame decoding</span></li>
+        <li><strong>FastAPI</strong><span>REST API<br>port 8000</span></li>
+        <li><strong>Dashboard</strong><span>live view<br>1 s refresh</span></li>
+      </ol>
+
+      <h2 class="section-title">Team</h2>
+      <ul class="team">
+        <li>Alex R.</li>
+        <li>Kéval G.</li>
+        <li>Rafael Z.</li>
+        <li>Alessandro G.</li>
+        <li>Adonis A.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="view-dashboard" class="view" hidden>
+      <header class="dash-header">
+        <div>
+          <p class="eyebrow">Live monitoring</p>
+          <h1>Sensor dashboard</h1>
+          <p class="subtitle">Connected sensors and their latest readings</p>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search" role="search">
+          <label for="mac-filter">Filter by MAC address</label>
+          <div class="search-row">
+            <input id="mac-filter" type="search" list="mac-suggestions" autocomplete="off" spellcheck="false"
+                   placeholder="e.g. dd:88:00:00:38:8b, DD880000388B or BCPro_221421">
+            <button id="mac-clear" type="button" aria-label="Clear the filter">✕</button>
+          </div>
+          <datalist id="mac-suggestions"></datalist>
+        </div>
+        <div class="tools">
+          <button class="btn" type="button" id="btn-pause">❚❚ Pause</button>
+          <button class="btn" type="button" id="btn-export">⤓ Export CSV <span class="badge" id="log-count">0</span></button>
+          <button class="btn" type="button" id="btn-clear">Clear graphs</button>
+          <button class="btn" type="button" data-action="restart">↻ Restart capture</button>
+        </div>
+      </div>
+
+      <p class="summary"><strong id="sensor-count">0</strong><span id="sensor-count-label">connected sensors</span></p>
+      <div id="sensors" aria-live="polite"></div>
+      <footer id="updated">Waiting for the first update</footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
