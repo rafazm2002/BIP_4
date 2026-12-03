@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <title>Sensor dashboard</title>
+  <link rel="stylesheet" href="/interface/styles.css">
+  <script src="/interface/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Live monitoring</p>
+        <h1>Sensor dashboard</h1>
+        <p class="subtitle">Connected sensors and their latest readings</p>
+      </div>
+      <div class="connection" id="connection"><span class="dot"></span><span id="connection-text">Connecting</span></div>
+    </header>
+
+    <div class="search" role="search">
+      <label for="mac-filter">Filter by MAC address</label>
+      <div class="search-row">
+        <input id="mac-filter" type="search" list="mac-suggestions" autocomplete="off" spellcheck="false"
+               placeholder="e.g. dd:88:00:00:38:8b, DD880000388B or BCPro_221421">
+        <button id="mac-clear" type="button" aria-label="Clear the filter">✕</button>
+      </div>
+      <datalist id="mac-suggestions"></datalist>
+    </div>
+
+    <p class="summary"><strong id="sensor-count">0</strong><span id="sensor-count-label">connected sensors</span></p>
+    <section id="sensors" aria-live="polite"></section>
+    <footer id="updated">Waiting for the first update</footer>
+  </main>
+
+</body>
+</html>

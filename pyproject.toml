@@ -1,0 +1,11 @@
+[project]
+name = "bip"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "pyshark>=0.6",
+    "uvicorn>=0.55.0",
+]
