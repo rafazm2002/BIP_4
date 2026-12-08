@@ -5,6 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
+pyproject.toml
+uv.lock
 
 # Virtual environments
 .venv
