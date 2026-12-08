@@ -1,7 +1,5 @@
 # BIP IoT & Wireless Security Gateway
 
-Erasmus 2026 BIP project — Group 4, by Alessandro G., Kéval G., Alexandru R., Rafael Z., and Adonis A.
-
 This project studies the security of a Bluetooth Low Energy beacon and its **KSensor** data. It passively captures BLE advertising frames, decodes the beacon measurements, and exposes a live monitoring dashboard.
 
 ## Main features
